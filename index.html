@@ -3,238 +3,422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우쿨렐레 연습실</title>
+<title>우쿨렐레 놀이터</title>
 <style>
 :root{
-  --bg:#fff7ea; --panel:#ffffff; --panel2:#fff3df; --line:#f0d9b5;
-  --text:#3b2a1a; --muted:#8a7358; --accent:#ffb340; --accent-dk:#d9730d; --accent2:#e8794a;
-  --good:#2e9e4a; --bad:#d6403a;
+  --cream:#fff8ea; --ivory:#fffdf6; --ink:#5a4636; --ink2:#8c7560; --line:#f0e0c0; --edge:#ecd9b5;
+  --wood:#d9a066; --wood-dk:#8a5a35;
+  --good:#3aa86b; --bad:#e2685a;
 }
-body{background:linear-gradient(180deg,#fffaf0,#ffefd5) fixed !important}
-section{box-shadow:0 4px 18px #d9a95c22}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.chips button{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit;font-size:14px}
-.chips button.active{background:var(--accent);color:#2a1c0c;font-weight:700;border-color:var(--accent)}
-.songgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.song{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;transition:.15s}
-.song:hover{border-color:var(--accent);transform:translateY(-2px)}
-.song .t{font-weight:700;font-size:17px;margin-top:6px}
-.song .m{color:var(--muted);font-size:13px;margin-top:3px}
-.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px;color:#fff}
-.lv1{background:#3fae5f}.lv2{background:#3b9ad9}.lv3{background:#f0932b}.lv4{background:#d6403a}
-.bargrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
-.bar{background:var(--panel2);border:2px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;min-height:64px;transition:.08s}
-.bar b{font-size:22px;display:block}
-.bar small{color:var(--muted);font-size:12px}
-.bar.cur{border-color:var(--accent-dk);background:#ffdf9e}
-.chordrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.chordrow div{text-align:center;font-weight:700}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;line-height:1.5}
-header{padding:18px 20px 8px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px}
-nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit}
-nav button.active{background:var(--accent);color:#2a1c0c;border-color:var(--accent);font-weight:700}
-main{max-width:920px;margin:0 auto;padding:10px 16px 50px}
-section{display:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
-section.active{display:block}
-h2{margin:0 0 4px;font-size:20px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
-button.btn{background:var(--accent);color:#2a1c0c;border:0;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
-button.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-button.btn.stop{background:var(--bad);color:#fff}
-button.btn:hover{filter:brightness(1.1)}
-select,input[type=number]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px;font-family:inherit}
-label{font-size:14px;color:var(--muted)}
-.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center;cursor:pointer;transition:.15s}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.card .name{font-weight:700;font-size:18px}
-#chordGrid h3{margin:20px 0 10px;font-size:17px;color:var(--accent-dk)}
-.card .frets{color:var(--muted);font-size:12px;letter-spacing:2px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}
+body{margin:0;color:var(--ink);line-height:1.5;
+  font-family:"Jua","Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+  background-color:var(--cream);
+  background-image:radial-gradient(circle,#f3e3c4 1.6px,transparent 1.8px);background-size:30px 30px}
+button,select,input{font-family:inherit;color:inherit}
+.ic{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.3em;flex:none}
+
+/* ---------- 타입별 파스텔 (스티커 색) ---------- */
+.ty0{--c:#ffd9cc;--cb:#f2a58e;--cs:#ffb9a1}   /* 메이저 */
+.ty1{--c:#dfe3ff;--cb:#9ea9ee;--cs:#bcc6ff}   /* 마이너 */
+.ty2{--c:#d3f1df;--cb:#82cba4;--cs:#a9e4c3}   /* 7 */
+.ty3{--c:#fff2bd;--cb:#e5c65c;--cs:#ffe27d}   /* maj7 */
+.ty4{--c:#d4ecf8;--cb:#7fbfe0;--cs:#a8d9f0}   /* m7 */
+.ty5{--c:#ffdcec;--cb:#ec9cc3;--cs:#ffbcdb}   /* 6 */
+.ty6{--c:#eadff8;--cb:#b79fe0;--cs:#d3bef2}   /* sus2 */
+.ty7{--c:#ffe6c7;--cb:#f0b768;--cs:#ffcf8e}   /* sus4 */
+.ty8{--c:#e9e3da;--cb:#b5a999;--cs:#d3c9ba}   /* dim */
+.ty9{--c:#d9f5f2;--cb:#78cfc6;--cs:#a6e5de}   /* aug */
+
+/* ---------- 스티커 버튼 ---------- */
+.sticker{--c:#fff3dc;--cb:#e6cc98;--cs:#ffe0a0;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  background:var(--c);border:3px solid var(--cb);border-radius:18px;box-shadow:0 5px 0 var(--cb);
+  font-weight:800;font-size:1rem;padding:8px 16px;min-height:48px;cursor:pointer;
+  transition:transform .09s,box-shadow .09s,background .15s}
+.sticker:hover{filter:brightness(1.03)}
+.sticker:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cb)}
+.sticker.on{background:var(--cs);border-color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.sticker.on:active{box-shadow:0 1px 0 var(--ink)}
+.sticker.sm{min-height:40px;padding:4px 12px;font-size:.92rem;border-radius:14px}
+.sticker.big{min-height:60px;font-size:1.2rem;padding:10px 26px;border-radius:22px}
+.sticker.go{--c:#ffd9cc;--cb:#f2a58e;--cs:#ffb9a1}
+.sticker.stopb{--c:#ffc9c2;--cb:#e2685a}
+.sticker.round{width:56px;padding:0;border-radius:50%;font-size:1.05rem}
+.stickers{display:flex;flex-wrap:wrap;gap:10px 10px;margin:6px 4px 16px}
+
+/* ---------- 헤더 / 탭 ---------- */
+.top{max-width:1120px;margin:0 auto;padding:16px 20px 4px;display:flex;align-items:center;justify-content:center}
+.brand{display:flex;align-items:center;gap:14px}
+.brand h1{margin:0;font-size:clamp(1.7rem,4.5vw,2.5rem);letter-spacing:.02em;color:var(--ink);line-height:1.1}
+.brand h1 span{display:inline-block}
+.brand p{margin:2px 0 0;color:var(--ink2);font-size:.95rem}
+.hm{width:62px;flex:none}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 12px 6px;max-width:1120px;margin:0 auto}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:88px;padding:8px 10px 6px;
+  background:var(--ivory);border:3px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge);
+  color:var(--ink2);font-weight:800;font-size:.9rem;cursor:pointer;transition:transform .09s,box-shadow .09s}
+nav button .ic{width:1.7em;height:1.7em}
+nav button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+nav button.active{background:#ffe3a8;border-color:var(--ink);box-shadow:0 5px 0 var(--ink);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:12px 14px 60px}
+section{display:none}
+section.active{display:block;animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paper{background:var(--ivory);border:3px solid var(--edge);border-radius:28px;padding:clamp(14px,2.4vw,24px);
+  box-shadow:0 6px 0 var(--edge),0 18px 30px #c9a56b22;margin-bottom:22px;position:relative}
+h2{margin:0 0 2px;font-size:1.5rem}
+h3{margin:14px 4px 4px;font-size:1.05rem;color:var(--ink2)}
+.sub{color:var(--ink2);margin:0 0 14px;font-size:.95rem}
+.hint{color:var(--ink2);font-size:.88rem;text-align:center;margin:4px 0 0}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row.c{justify-content:center}
+label{font-weight:700;color:var(--ink2);font-size:.95rem}
+select,input[type=number]{background:#fff;border:3px solid var(--edge);border-radius:14px;padding:8px 10px;font-size:1rem;font-weight:700;min-height:46px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#f2a58e;vertical-align:-5px;margin-right:4px}
+
+/* ---------- 놀이터 (메인 무대) ---------- */
+.stage-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.cname{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cname #cName{font-size:clamp(3rem,8vw,4.6rem);font-weight:900;line-height:1;color:var(--ink);
+  background:var(--c);border:3px solid var(--cb);border-radius:24px;padding:2px 22px 6px;box-shadow:0 5px 0 var(--cb)}
+.cname #cKind{font-size:1.4rem;font-weight:800;color:var(--ink2)}
+.tones{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tone{background:#fff;border:3px solid var(--cb);border-radius:16px;padding:2px 12px;font-weight:800;text-align:center;line-height:1.25}
+.tone b{display:block;font-size:1.25rem}
+.tone small{color:var(--ink2);font-size:.8rem;font-weight:700}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stagewrap{position:relative}
+.uke{width:100%;height:auto;display:block}
+.uke text{font-family:inherit;font-weight:800}
+.mascot-spot{position:absolute;right:clamp(10px,2vw,22px);bottom:12px;width:clamp(52px,7.5vw,84px);pointer-events:none}
+#stageCard .fing{padding:0 clamp(58px,9vw,100px) 6px}
+.notes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fn{position:absolute;bottom:20%;font-size:2rem;font-weight:900;animation:floatup 1.5s ease-out forwards;opacity:0}
+.fn.m{bottom:6%}
+@keyframes floatup{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx,0),-130px) rotate(20deg) scale(1.1);opacity:0}}
+.fing{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.fchip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--edge);border-radius:999px;padding:4px 14px 4px 5px;font-weight:800;font-size:.95rem}
+.fchip i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);font-weight:900}
+.fchip.open i{background:#d3f1df;border-color:#3aa86b}
+
+/* SVG 우쿨렐레 움직임 */
+.strg.buzz{animation:buzz .8s ease-out}
+@keyframes buzz{0%{transform:translateY(0)}8%{transform:translateY(-6px)}16%{transform:translateY(6px)}26%{transform:translateY(-4.5px)}36%{transform:translateY(4px)}48%{transform:translateY(-2.6px)}60%{transform:translateY(2px)}74%{transform:translateY(-1px)}100%{transform:translateY(0)}}
+.fg{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.fdot{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.ftxt{transition:opacity .2s}
+.fg.hide .fdot{transform:scale(0);opacity:0}
+.fg.hide .ftxt{opacity:0}
+.fg.pop .fdot{animation:dotpop .45s}
+@keyframes dotpop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.badge circle{transition:fill .25s}
+.badge.open circle{fill:#bfe9cf}
+.badge.open{animation:badgeb .5s}
+@keyframes badgeb{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* ---------- 마스코트 ---------- */
+.mascot{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.mascot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.mascot .mouth{transform-box:fill-box;transform-origin:50% 0;transition:transform .15s}
+.mascot.sing{animation:hop .6s ease-out}
+.mascot.sing .mouth{transform:scale(1.15,1.3)}
+@keyframes hop{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-16px) rotate(-6deg) scale(1.06)}70%{transform:translateY(0) rotate(5deg)}100%{transform:none}}
+
+/* ---------- 코드 사전 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:14px}
+.card{background:var(--c);border:3px solid var(--cb);border-radius:20px;box-shadow:0 5px 0 var(--cb);padding:8px 6px 8px;text-align:center;cursor:pointer;position:relative;transition:transform .09s,box-shadow .09s}
+.card:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cb)}
+.card .name{font-weight:900;font-size:1.25rem;line-height:1.2}
+.card .kind{font-size:.8rem;font-weight:700;color:var(--ink2)}
+.card .frets{color:var(--ink2);font-size:.82rem;letter-spacing:2px;font-weight:700}
+.card .go{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--cb);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.card .go:active{transform:scale(.9)}
+#chordGrid h3.rt{margin:20px 4px 10px;font-size:1.2rem;color:var(--ink)}
 svg.chord{display:block;margin:0 auto}
-svg.chord text{fill:var(--text);font-family:inherit}
+svg.chord text{font-family:inherit;font-weight:800}
+
+/* ---------- 퀴즈 ---------- */
 .q-area{text-align:center}
-.q-big{font-size:64px;font-weight:800;margin:6px 0;color:var(--accent-dk)}
-.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:520px;margin:14px auto}
-.opts button{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:22px;font-weight:700;cursor:pointer;font-family:inherit}
-.opts button:hover{border-color:var(--accent)}
-.opts button.right{border-color:var(--good);background:#dff5e1}
-.opts button.wrong{border-color:var(--bad);background:#fde0dd}
-.fb{height:28px;font-weight:700;font-size:18px}
-.stats{display:flex;gap:20px;justify-content:center;color:var(--muted);font-size:15px;margin-top:6px}
-.stats b{color:var(--text)}
-.prog{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
-.prog .slot{background:var(--panel2);border:2px solid var(--line);border-radius:14px;padding:8px 8px 4px;text-align:center;min-width:112px;transition:.1s}
-.prog .slot.cur{border-color:var(--accent);box-shadow:0 0 0 3px #f0a64a44}
-.prog .slot.next{border-color:#8a6a45;border-style:dashed}
-.prog .slot select{width:100%;margin-bottom:4px}
-.pat{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:520px;margin:10px auto}
-.pat div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 0;text-align:center}
-.pat .cnt{font-size:12px;color:var(--muted)}
-.pat .arr{font-size:22px;font-weight:700;height:30px}
-.pat .on{background:var(--accent);color:#2a1c0c}
-.pat .on .cnt{color:#2a1c0c}
-.status{text-align:center;color:var(--muted);height:24px}
-.strings{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:10px auto}
-.strings button{background:var(--panel2);color:var(--text);border:2px solid var(--line);border-radius:14px;padding:18px 6px;cursor:pointer;font-family:inherit}
-.strings button .n{font-size:38px;font-weight:800;display:block}
-.strings button .s{font-size:13px;color:var(--muted)}
-.strings button.on{border-color:var(--accent-dk);background:#ffe2b0}
-.bars{display:flex;gap:10px;align-items:flex-end;height:150px;justify-content:center;margin:16px 0 4px}
-.bars .b{width:38px;text-align:center;font-size:12px;color:var(--muted)}
-.bars .b i{display:block;background:var(--accent);border-radius:6px 6px 0 0;min-height:2px}
-.big-nums{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.big-nums div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 22px;text-align:center}
-.big-nums b{display:block;font-size:28px;color:var(--accent-dk)}
-.hint{color:var(--muted);font-size:13px;margin-top:12px}
+.q-big{display:inline-block;font-size:4rem;font-weight:900;margin:6px 0;padding:0 28px 6px;border-radius:26px;background:#ffe3a8;border:3px solid #e9c46a;box-shadow:0 5px 0 #e9c46a}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px;margin:16px auto}
+.opts button{background:#fff;border:3px solid var(--edge);border-radius:20px;box-shadow:0 5px 0 var(--edge);padding:12px;font-size:1.5rem;font-weight:900;cursor:pointer;min-height:64px;transition:transform .09s,box-shadow .09s}
+.opts button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.opts button.right{border-color:var(--good);background:#d3f1df;box-shadow:0 5px 0 var(--good)}
+.opts button.wrong{border-color:var(--bad);background:#ffd9d3;box-shadow:0 5px 0 var(--bad)}
+.fb{height:32px;font-weight:900;font-size:1.2rem}
+.stats{display:flex;gap:24px;justify-content:center;color:var(--ink2);font-weight:700;flex-wrap:wrap}
+.stats b{color:var(--ink);font-size:1.2rem}
+
+/* ---------- 리듬 / 곡 ---------- */
+.rhythms{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin:6px 4px 8px}
+.rh{flex-direction:column;align-items:stretch;gap:2px;text-align:center;padding:8px 10px}
+.rh .rn{font-size:1.1rem}
+.rh .rs{display:flex;justify-content:center;gap:3px;font-size:1rem;color:var(--ink2);letter-spacing:0}
+.rh .rs b{display:inline-block;width:1.15em;text-align:center;font-weight:900;color:var(--ink)}
+.rh .rs b.z{color:#cdb89a}
+.rhdesc{text-align:center;color:var(--ink2);font-size:.92rem;min-height:1.6em;margin-bottom:8px}
+.prog{display:flex;gap:12px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.slot{background:#fff;border:3px solid var(--edge);border-radius:22px;padding:8px 8px 4px;text-align:center;min-width:118px;transition:.12s;box-shadow:0 5px 0 var(--edge)}
+.slot.cur{border-color:var(--ink);background:#ffe9b8;transform:translateY(-4px);box-shadow:0 9px 0 var(--ink)}
+.slot.next{border-style:dashed;border-color:#c9a56b}
+.slot select{width:100%;margin-bottom:4px;min-height:42px}
+.pat{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:600px;margin:12px auto}
+.pat>div{background:#fff;border:3px solid var(--edge);border-radius:14px;padding:4px 0;text-align:center;transition:transform .08s}
+.pat .cnt{font-size:.8rem;color:var(--ink2);font-weight:800}
+.pat .arr{font-size:1.6rem;font-weight:900;height:36px;line-height:36px}
+.pat>div.on{background:#ffcf6b;border-color:var(--ink);transform:translateY(-3px)}
+.pat.swing>div:nth-child(even){transform:translateX(5px)}
+.pat.swing>div.on:nth-child(even){transform:translate(5px,-3px)}
+.status{text-align:center;font-weight:800;min-height:28px;font-size:1.1rem}
+.stepper{display:inline-flex;align-items:center;gap:8px}
+.stepper input{width:84px;text-align:center;font-size:1.3rem}
+.songgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.song{background:#fff;border:3px solid var(--edge);border-radius:22px;box-shadow:0 5px 0 var(--edge);padding:14px;cursor:pointer;text-align:left;transition:transform .09s,box-shadow .09s}
+.song:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.song .t{font-weight:900;font-size:1.15rem;margin-top:8px}
+.song .m{color:var(--ink2);font-size:.9rem;margin-top:2px}
+.lvl{display:inline-block;font-size:.8rem;font-weight:900;border-radius:999px;padding:1px 12px;color:var(--ink);border:2.5px solid var(--ink)}
+.lv1{background:#cdeedb}.lv2{background:#cfe8f7}.lv3{background:#ffe6c0}.lv4{background:#ffd0d0}
+.bargrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.bar{background:#fff;border:3px solid var(--edge);border-radius:18px;padding:8px 4px;text-align:center;min-height:72px;transition:.1s;box-shadow:0 4px 0 var(--edge)}
+.bar b{font-size:1.6rem;display:block;line-height:1.3}
+.bar small{color:var(--ink2);font-size:.82rem;font-weight:700}
+.bar.cur{border-color:var(--ink);background:#ffd978;transform:translateY(-4px);box-shadow:0 8px 0 var(--ink)}
+.chordrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.chordrow div{text-align:center;font-weight:900}
+
+/* ---------- 조율 ---------- */
+.strings{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:640px;margin:14px auto}
+.strings button{background:#fff;border:3px solid var(--edge);border-radius:50%;box-shadow:0 6px 0 var(--edge);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .09s,box-shadow .09s}
+.strings button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--edge)}
+.strings button .n{font-size:clamp(2rem,6vw,3.2rem);font-weight:900;line-height:1}
+.strings button .s{font-size:.9rem;color:var(--ink2);font-weight:800}
+.strings button.on{background:#ffe3a8;border-color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.strings button:nth-child(1).on{background:#ffd9cc}.strings button:nth-child(2).on{background:#ffe9a8}.strings button:nth-child(3).on{background:#cdeedb}.strings button:nth-child(4).on{background:#cfe8f7}
+
+/* ---------- 기록 ---------- */
+.big-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:10px 0 18px}
+.big-nums div{background:var(--c);border:3px solid var(--cb);border-radius:22px;box-shadow:0 5px 0 var(--cb);padding:12px;text-align:center;font-weight:800;color:var(--ink2)}
+.big-nums b{display:block;font-size:2.2rem;color:var(--ink)}
+.stamps{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
+.stamp{width:52px;height:52px;border-radius:50%;border:3px dashed var(--edge);display:flex;align-items:center;justify-content:center;color:#d9c9a8}
+.stamp.on{border:3px solid var(--ink);background:#ffe27d;color:var(--ink);transform:rotate(-8deg)}
+.stamp .ic{width:1.8em;height:1.8em;fill:currentColor}
+.bars{display:flex;gap:12px;align-items:flex-end;height:160px;justify-content:center;margin:10px 0 4px}
+.bars .b{width:44px;text-align:center;font-size:.82rem;color:var(--ink2);font-weight:800}
+.bars .b i{display:block;border:3px solid var(--ink);border-radius:12px 12px 4px 4px;min-height:6px;background:#ffb9a1;margin-bottom:2px}
+.bars .b:nth-child(even) i{background:#a8d9f0}
+
+@media (max-width:700px){
+  html{font-size:16px}
+  nav button{min-width:72px;font-size:.82rem}
+  .bargrid{grid-template-columns:repeat(2,1fr)}
+  .acts .sticker{flex:1 1 44%}
+}
+@media (min-width:1400px){ html{font-size:19px} main,.top,nav{max-width:1320px} }
 </style>
 </head>
 <body>
-<header>
-  <h1>🎵 우쿨렐레 연습실</h1>
-  <p>코드 익히기 · 코드 퀴즈 · 코드 전환 연습 · 조율 · 연습 기록 &nbsp;|&nbsp; 표준 튜닝 G-C-E-A</p>
+
+<!-- ===== 손그림 느낌의 아이콘 ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="ic-uke" viewBox="0 0 32 32"><path d="M11 13c-3 0-4.5 3-3.4 5.2C4.8 19.4 4 23 6 25.8c2.2 3 7.4 3 10.4.6 3-2.3 3-6 .8-8.2-1.4-1.4-3.2-1.4-3.2-3.6 0-2-1-3.6-3-3.6z"/><circle cx="11.2" cy="21" r="2"/><path d="M16 15L26 5M24.5 3.5l4 4"/></symbol>
+  <symbol id="ic-book" viewBox="0 0 32 32"><path d="M4 7c4-2 8-2 12 1 4-3 8-3 12-1v18c-4-2-8-2-12 1-4-3-8-3-12-1z"/><path d="M16 8v18"/></symbol>
+  <symbol id="ic-quiz" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M12 13c0-5 8-5 8 0 0 3.2-4 3.2-4 6.2"/><circle cx="16" cy="23.4" r=".6" fill="currentColor"/></symbol>
+  <symbol id="ic-song" viewBox="0 0 32 32"><path d="M12 23V8l13-3v15"/><circle cx="9" cy="23" r="3.3"/><circle cx="22" cy="20" r="3.3"/></symbol>
+  <symbol id="ic-drum" viewBox="0 0 32 32"><ellipse cx="16" cy="14" rx="10" ry="4"/><path d="M6 14v8c0 2.5 4.5 4 10 4s10-1.5 10-4v-8M10 16.5V25M22 16.5V25"/><path d="M8 4l7 7M24 4l-7 7"/></symbol>
+  <symbol id="ic-fork" viewBox="0 0 32 32"><path d="M11 4v10a5 5 0 0010 0V4M16 19v9"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 32 32"><path d="M16 4l3.6 7.4 8 1.1-5.8 5.6 1.4 8L16 22.2 8.8 26l1.4-8L4.4 12.5l8-1.1z"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 32 32"><path d="M10 6.5l16 9.5-16 9.5z" fill="currentColor"/></symbol>
+  <symbol id="ic-stop" viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="4" fill="currentColor"/></symbol>
+  <symbol id="ic-reset" viewBox="0 0 32 32"><path d="M6 16a10 10 0 103.2-7.3M6 5v6h6"/></symbol>
+  <symbol id="ic-down" viewBox="0 0 32 32"><path d="M16 5v20M8 18l8 8 8-8"/></symbol>
+  <symbol id="ic-up" viewBox="0 0 32 32"><path d="M16 27V7M8 14l8-8 8 8"/></symbol>
+  <symbol id="ic-harp" viewBox="0 0 32 32"><path d="M7 9v15M13 5v22M19 8v17M25 12v10"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 32 32"><path d="M20 6L10 16l10 10"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 32 32"><path d="M16 7v18M7 16h18"/></symbol>
+  <symbol id="ic-minus" viewBox="0 0 32 32"><path d="M7 16h18"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 32 32"><path d="M6 9h20M12 9V6h8v3M9 9l1 17h12l1-17"/></symbol>
+  <symbol id="ic-big" viewBox="0 0 32 32"><path d="M19 5h8v8M13 27H5v-8M27 5L18 14M5 27l9-9"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="brand">
+    <div class="hm" id="hdrMascot"></div>
+    <div><h1>우쿨렐레 놀이터</h1><p>코드 · 리듬 · 노래를 놀이처럼 익혀요</p></div>
+  </div>
 </header>
+
 <nav id="tabs">
-  <button data-tab="chords" class="active">코드 사전</button>
-  <button data-tab="quiz">코드 퀴즈</button>
-  <button data-tab="songs">곡 연습</button>
-  <button data-tab="practice">전환 연습</button>
-  <button data-tab="tuner">조율</button>
-  <button data-tab="log">연습 기록</button>
+  <button data-tab="play" class="active"><svg class="ic"><use href="#ic-uke"/></svg>놀이터</button>
+  <button data-tab="chords"><svg class="ic"><use href="#ic-book"/></svg>코드 사전</button>
+  <button data-tab="quiz"><svg class="ic"><use href="#ic-quiz"/></svg>코드 퀴즈</button>
+  <button data-tab="songs"><svg class="ic"><use href="#ic-song"/></svg>곡 연습</button>
+  <button data-tab="practice"><svg class="ic"><use href="#ic-drum"/></svg>리듬 연습</button>
+  <button data-tab="tuner"><svg class="ic"><use href="#ic-fork"/></svg>조율</button>
+  <button data-tab="log"><svg class="ic"><use href="#ic-star"/></svg>내 기록</button>
 </nav>
+
 <main>
 
-<!-- 코드 사전 -->
-<section id="chords" class="active">
-  <h2>코드 사전</h2>
-  <p class="sub">12개 기본음 × 10가지 종류, 총 120개 코드를 모았습니다. 코드를 누르면 소리가 납니다. 도표는 왼쪽부터 4번줄(G) · 3번줄(C) · 2번줄(E) · 1번줄(A)이고, 높은 자리 코드는 시작 프렛(예: 7fr)이 표시됩니다.</p>
-  <div class="sub" style="margin:0 0 6px">기본음</div>
-  <div class="chips" id="cRoots"></div>
-  <div class="sub" style="margin:0 0 6px">종류</div>
-  <div class="chips" id="cTypes"></div>
-  <div class="sub" id="cCount"></div>
-  <div id="chordGrid"></div>
+<!-- ================= 놀이터 ================= -->
+<section id="play" class="active">
+  <div class="paper" id="stageCard">
+    <div class="stage-top">
+      <div id="cInfo" class="ty0">
+        <div class="cname"><span id="cName">C</span><span id="cKind">메이저</span></div>
+        <div class="tones" id="cTones"></div>
+      </div>
+      <div class="acts">
+        <button class="sticker go" id="uDown"><svg class="ic"><use href="#ic-down"/></svg>소리 내기</button>
+        <button class="sticker" id="uUp"><svg class="ic"><use href="#ic-up"/></svg>위로 쓸기</button>
+        <button class="sticker" id="uArp"><svg class="ic"><use href="#ic-harp"/></svg>하나씩</button>
+        <button class="sticker" id="uReset"><svg class="ic"><use href="#ic-reset"/></svg>처음으로</button>
+      </div>
+    </div>
+    <div class="stagewrap"><div id="ukeStage"></div></div>
+    <div class="fing" id="cFing"></div>
+    <div class="notes" id="stageNotes"></div>
+    <div class="mascot-spot" id="stageMascot"></div>
+  </div>
+  <div class="paper">
+    <h3 style="margin-top:0">으뜸음</h3><div class="stickers" id="pkRoots"></div>
+    <h3>코드 종류</h3><div class="stickers" id="pkTypes"></div>
+    <h3>자주 쓰는 코드</h3><div class="stickers" id="pkQuick"></div>
+  </div>
+  <p class="hint">스페이스바 = 소리 내기 · Shift+스페이스 = 위로 쓸기</p>
 </section>
 
-<!-- 퀴즈 -->
-<section id="quiz">
-  <h2>코드 퀴즈</h2>
-  <p class="sub">코드 이름과 손모양을 빠르게 연결하는 연습입니다.</p>
-  <div class="row" style="justify-content:center">
-    <label>유형
-      <select id="qMode">
-        <option value="name">도표 보고 이름 맞추기</option>
-        <option value="diagram">이름 보고 도표 고르기</option>
-      </select>
-    </label>
-    <label>범위
-      <select id="qLevel">
-        <option value="basic">기초 코드</option>
-        <option value="common">자주 쓰는 코드</option>
-        <option value="all">전체 코드</option>
-      </select>
-    </label>
+<!-- ================= 코드 사전 ================= -->
+<section id="chords">
+  <div class="paper">
+    <h2>코드 사전</h2>
+    <p class="sub">12개 으뜸음 × 10가지 종류, 모두 120개 코드예요. 카드를 누르면 소리가 나고, <svg class="ic" style="width:1.1em;height:1.1em"><use href="#ic-big"/></svg> 버튼을 누르면 놀이터에서 크게 볼 수 있어요.</p>
+    <h3 style="margin-top:0">으뜸음</h3><div class="stickers" id="cRoots"></div>
+    <h3>종류</h3><div class="stickers" id="cTypes"></div>
+    <div class="sub" id="cCount"></div>
+    <div id="chordGrid"></div>
   </div>
-  <div class="q-area">
-    <div id="qPrompt"></div>
-    <div class="opts" id="qOpts"></div>
-    <div class="fb" id="qFb"></div>
-    <div class="stats">
-      <span>연속 정답 <b id="qStreak">0</b></span>
-      <span>정답 <b id="qRight">0</b> / <b id="qTotal">0</b></span>
+</section>
+
+<!-- ================= 퀴즈 ================= -->
+<section id="quiz">
+  <div class="paper">
+    <h2>코드 퀴즈</h2>
+    <p class="sub">코드 이름과 손모양을 빠르게 연결해 봐요.</p>
+    <div class="row c">
+      <label>유형 <select id="qMode"><option value="name">그림 보고 이름 맞추기</option><option value="diagram">이름 보고 그림 고르기</option></select></label>
+      <label>범위 <select id="qLevel"><option value="basic">기초 코드</option><option value="common">자주 쓰는 코드</option><option value="all">전체 코드</option></select></label>
+    </div>
+    <div class="q-area">
+      <div id="qPrompt"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb"></div>
+      <div class="stats"><span>연속 정답 <b id="qStreak">0</b></span><span>오늘 정답 <b id="qRight">0</b> / <b id="qTotal">0</b></span></div>
     </div>
   </div>
 </section>
 
-<!-- 곡 연습 -->
+<!-- ================= 곡 연습 ================= -->
 <section id="songs">
-  <div id="sListView">
+  <div class="paper" id="sListView">
     <h2>난이도별 곡 연습</h2>
-    <p class="sub">저작권 걱정 없는 전래·민요 위주의 곡을 쉬운 코드 편곡으로 담았습니다. 곡을 골라 박자에 맞춰 연주해 보세요.</p>
-    <div class="chips" id="sLevels"></div>
+    <p class="sub">전래·민요 위주로 쉬운 코드 편곡을 담았어요. 곡을 골라 박자에 맞춰 연주해 봐요.</p>
+    <div class="stickers" id="sLevels"></div>
     <div class="songgrid" id="sList"></div>
   </div>
-  <div id="sDetail" style="display:none">
-    <button class="btn ghost" id="sBack">← 곡 목록</button>
-    <h2 id="sTitle" style="margin-top:12px"></h2>
+  <div class="paper" id="sDetail" style="display:none">
+    <button class="sticker sm" id="sBack"><svg class="ic"><use href="#ic-back"/></svg>곡 목록</button>
+    <h2 id="sTitle" style="margin-top:14px"></h2>
     <div class="sub" id="sMeta"></div>
     <div class="chordrow" id="sChords"></div>
     <div class="bargrid" id="sBars"></div>
+    <h3>리듬 고르기</h3>
+    <div class="rhythms" id="sRhythm"></div>
+    <select id="sPattern" hidden></select>
     <div class="pat" id="sPat"></div>
-    <div class="status" id="sStatus">준비되면 시작을 누르세요.</div>
-    <div class="row" style="justify-content:center">
-      <label>BPM <input type="number" id="sBpm" min="40" max="200" value="70" style="width:78px"></label>
-      <label>패턴 <select id="sPattern"></select></label>
-      <label><input type="checkbox" id="sClick" checked> 메트로놈</label>
-      <label><input type="checkbox" id="sStrum" checked> 스트럼 소리</label>
-      <button class="btn" id="sBtn">▶ 시작</button>
+    <div class="status" id="sStatus">준비되면 시작을 눌러요.</div>
+    <div class="row c">
+      <div class="stepper"><button class="sticker sm round" data-bpm="sBpm" data-d="-5" aria-label="느리게"><svg class="ic"><use href="#ic-minus"/></svg></button>
+        <input type="number" id="sBpm" min="40" max="200" value="70" aria-label="BPM">
+        <button class="sticker sm round" data-bpm="sBpm" data-d="5" aria-label="빠르게"><svg class="ic"><use href="#ic-plus"/></svg></button><label>BPM</label></div>
+      <label><input type="checkbox" id="sClick" checked>메트로놈</label>
+      <label><input type="checkbox" id="sStrum" checked>스트럼 소리</label>
+      <button class="sticker big go" id="sBtn"><svg class="ic"><use href="#ic-play"/></svg>시작</button>
     </div>
     <p class="hint" id="sTip"></p>
   </div>
 </section>
 
-<!-- 전환 연습 -->
+<!-- ================= 리듬 연습 ================= -->
 <section id="practice">
-  <h2>코드 전환 연습</h2>
-  <p class="sub">박자에 맞춰 코드를 바꿔 잡고 스트럼을 연습합니다. 1마디 준비 박 뒤에 시작합니다.</p>
-  <div class="row" style="justify-content:center">
-    <label>진행
-      <select id="pPreset"></select>
-    </label>
-    <label>패턴
-      <select id="pPattern"></select>
-    </label>
+  <div class="paper">
+    <h2>리듬 · 코드 전환 연습</h2>
+    <p class="sub">리듬을 고르고 박자에 맞춰 코드를 바꿔 잡아요. 1마디 준비 박 뒤에 시작해요.</p>
+    <h3 style="margin-top:0">리듬 고르기</h3>
+    <div class="rhythms" id="pRhythm"></div>
+    <div class="rhdesc" id="pRhDesc"></div>
+    <select id="pPattern" hidden></select>
+    <div class="pat" id="pPat"></div>
+    <h3>코드 진행</h3>
+    <div class="stickers" id="pPresets" style="justify-content:center"></div>
+    <select id="pPreset" hidden></select>
+    <div class="prog" id="pSlots"></div>
+    <div class="status" id="pStatus">준비되면 시작을 눌러요.</div>
+    <div class="row c">
+      <div class="stepper"><button class="sticker sm round" data-bpm="pBpm" data-d="-5" aria-label="느리게"><svg class="ic"><use href="#ic-minus"/></svg></button>
+        <input type="number" id="pBpm" min="40" max="200" value="70" aria-label="BPM">
+        <button class="sticker sm round" data-bpm="pBpm" data-d="5" aria-label="빠르게"><svg class="ic"><use href="#ic-plus"/></svg></button><label>BPM</label></div>
+      <label>코드당 <select id="pBars"><option value="1">1마디</option><option value="2">2마디</option></select></label>
+      <label><input type="checkbox" id="pClick" checked>메트로놈</label>
+      <label><input type="checkbox" id="pStrum" checked>스트럼 소리</label>
+      <button class="sticker big go" id="pBtn"><svg class="ic"><use href="#ic-play"/></svg>시작</button>
+    </div>
+    <p class="hint">느린 속도에서 코드가 끊기지 않으면 BPM을 5씩 올려 봐요. 점선 테두리는 다음에 잡을 코드예요.</p>
   </div>
-  <div class="prog" id="pSlots"></div>
-  <div class="pat" id="pPat"></div>
-  <div class="status" id="pStatus">준비되면 시작을 누르세요.</div>
-  <div class="row" style="justify-content:center">
-    <label>BPM <input type="number" id="pBpm" min="40" max="200" value="70" style="width:78px"></label>
-    <label>코드당
-      <select id="pBars"><option value="1">1마디</option><option value="2">2마디</option></select>
-    </label>
-    <label><input type="checkbox" id="pClick" checked> 메트로놈</label>
-    <label><input type="checkbox" id="pStrum" checked> 스트럼 소리</label>
-    <button class="btn" id="pBtn">▶ 시작</button>
-  </div>
-  <p class="hint">팁: 느린 속도(60~70)에서 코드가 끊기지 않고 바뀌면 BPM을 5씩 올려 보세요. 점선 테두리는 다음에 잡을 코드입니다.</p>
 </section>
 
-<!-- 조율 -->
+<!-- ================= 조율 ================= -->
 <section id="tuner">
-  <h2>조율 기준음</h2>
-  <p class="sub">귀로 맞추는 기준음입니다. 소리를 듣고 같은 음이 나도록 줄을 조절하세요. (4번줄 G는 높은 G — 리엔트런트 튜닝)</p>
-  <div class="strings" id="tunerBtns"></div>
-  <div class="row" style="justify-content:center">
-    <label><input type="checkbox" id="tSustain"> 길게 울리는 음(톤)으로 듣기</label>
-    <button class="btn ghost" id="tStop">정지</button>
+  <div class="paper">
+    <h2>조율 기준음</h2>
+    <p class="sub">소리를 듣고 같은 음이 나도록 줄을 맞춰요. 4번줄 G는 높은 G예요(리엔트런트 튜닝).</p>
+    <div class="strings" id="tunerBtns"></div>
+    <div class="row c">
+      <label><input type="checkbox" id="tSustain">길게 울리는 음으로 듣기</label>
+      <button class="sticker" id="tStop"><svg class="ic"><use href="#ic-stop"/></svg>멈추기</button>
+    </div>
+    <p class="hint">줄이 높으면 풀고, 낮으면 조여 주세요.</p>
   </div>
-  <p class="hint">줄 순서: 4번줄 G(솔) · 3번줄 C(도) · 2번줄 E(미) · 1번줄 A(라). 줄이 높으면 풀고, 낮으면 조여 주세요.</p>
 </section>
 
-<!-- 기록 -->
+<!-- ================= 기록 ================= -->
 <section id="log">
-  <h2>연습 기록</h2>
-  <p class="sub">전환 연습 시간과 퀴즈 결과가 이 브라우저에 자동 저장됩니다.</p>
-  <div class="big-nums">
-    <div><b id="lStreak">0</b>연속 연습일</div>
-    <div><b id="lToday">0</b>오늘 연습(분)</div>
-    <div><b id="lTotal">0</b>누적(분)</div>
-    <div><b id="lAcc">-</b>퀴즈 정답률</div>
+  <div class="paper">
+    <h2>내 연습 기록</h2>
+    <p class="sub">연습 시간과 퀴즈 결과가 이 브라우저에 저장돼요.</p>
+    <div class="big-nums">
+      <div class="ty0"><b id="lStreak">0</b>연속 연습일</div>
+      <div class="ty3"><b id="lToday">0</b>오늘 연습(분)</div>
+      <div class="ty2"><b id="lTotal">0</b>누적(분)</div>
+      <div class="ty4"><b id="lAcc">-</b>퀴즈 정답률</div>
+    </div>
+    <h3 style="text-align:center">이번 주 도장</h3>
+    <div class="stamps" id="lStamps"></div>
+    <div class="bars" id="lBars"></div>
+    <p class="sub" style="text-align:center">최근 7일 연습 시간(분)</p>
+    <div class="row c"><button class="sticker sm" id="lReset"><svg class="ic"><use href="#ic-trash"/></svg>기록 지우기</button></div>
   </div>
-  <div class="bars" id="lBars"></div>
-  <p class="sub" style="text-align:center">최근 7일 연습 시간(분)</p>
-  <div class="row" style="justify-content:center"><button class="btn ghost" id="lReset">기록 초기화</button></div>
 </section>
 
 </main>
 
 <script>
-/* 저장소를 쓸 수 없는 환경(일부 미리보기 등)에서는 메모리에만 저장 */
+/* 저장소를 쓸 수 없는 환경에서는 메모리에만 저장 */
 (function(){
   try{ localStorage.setItem('_t','1'); localStorage.removeItem('_t'); }
   catch(e){
@@ -245,9 +429,11 @@ svg.chord text{fill:var(--text);font-family:inherit}
   }
 })();
 
-/* ---------- 데이터 ---------- */
+/* ================= 데이터 ================= */
 const OPEN = [67, 60, 64, 69];           // G4 C4 E4 A4 (4번줄→1번줄)
 const STR_NAMES = ['G','C','E','A'];
+const PN = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const KO = ['도','도#','레','레#','미','파','파#','솔','솔#','라','라#','시'];
 /* 12개 기본음 × 10가지 종류 = 120개 코드. 운지는 가장 쉬운 자리를 자동 계산합니다. */
 const ROOTS = [['C'],['C#','Db'],['D'],['Eb','D#'],['E'],['F'],['F#','Gb'],['G'],['Ab','G#'],['A'],['Bb','A#'],['B']];
 const TYPES = [
@@ -295,23 +481,33 @@ const PRESETS = {
   'C – F – C – G7': ['C','F','C','G7'],
   'C – Am – Dm – G7': ['C','Am','Dm','G7'],
 };
-// 8분음표 8칸(1 & 2 & 3 & 4 &) : D=다운, U=업, -=쉼
-const PATTERNS = {
-  '다운 스트럼 (↓ ↓ ↓ ↓)': 'D-D-D-D-',
-  '포크 (↓ ↓↑ ↑↓↑)':       'D-DU-UDU',
-  '올 8비트 (↓↑ ↓↑ ↓↑ ↓↑)': 'DUDUDUDU',
-  '아일랜드 (↓ ↑ ↓↑)':      'D-DU-UDU'.replace('D-DU-UDU','D--U-UDU'),
-};
+/* 리듬: 8분음표 8칸(1 & 2 & 3 & 4 &) · D=다운 U=업 -=쉼 · swing=뒷박을 늦춰 셔플 느낌.
+   (교재마다 조금씩 달라서, 아래 목록에서 자유롭게 고치거나 추가할 수 있어요) */
+const RHYTHMS = [
+  {name:'다운 스트럼', pat:'D-D-D-D-', swing:0, bpm:80, desc:'박마다 아래로 한 번씩 · 가장 쉬운 기본 리듬'},
+  {name:'칼립소',     pat:'D-DU-UDU', swing:0, bpm:90, desc:'통통 튀는 섬 느낌의 대표 리듬 (↓ ↓↑ ↑↓↑)'},
+  {name:'8비트',      pat:'DUDUDUDU', swing:0, bpm:80, desc:'↓↑를 쉬지 않고 이어 가는 팝 느낌'},
+  {name:'슬로우 고고', pat:'D--UD-DU', swing:0, bpm:70, desc:'느긋하게 밀고 당기는 싱코페이션 리듬'},
+  {name:'셔플',       pat:'D-DUD-DU', swing:1, bpm:84, desc:'뒷박을 살짝 늦춰 "따-닷 따-닷" 흔들리는 느낌'},
+  {name:'레게',       pat:'-U-U-U-U', swing:0, bpm:76, desc:'뒷박만 짧게 짚는 여유로운 리듬'},
+];
+const PATTERNS = Object.fromEntries(RHYTHMS.map(r=>[r.name,r.pat]));
+const RH = Object.fromEntries(RHYTHMS.map(r=>[r.name,r]));
 const COUNTS = ['1','&','2','&','3','&','4','&'];
+const stepDur = (bpm, step, rhName) => (RH[rhName]&&RH[rhName].swing) ? (step%2===0?40:20)/bpm : 30/bpm;
 
-/* ---------- 유틸 ---------- */
+/* ================= 유틸 ================= */
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!==undefined) e.innerHTML=html; return e; };
 const rand = n => Math.floor(Math.random()*n);
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; };
 const todayKey = (d=new Date()) => d.toLocaleDateString('sv');
+const typeIdx = n => TYPES.findIndex(t=>t.k===CHORDS[n].type);
+const kindLabel = n => TYPES[typeIdx(n)].label;
+const ico = (id,extra='') => `<svg class="ic" ${extra}><use href="#ic-${id}"/></svg>`;
+const chordTones = n => { const c=CHORDS[n]; return TYPES[typeIdx(n)].iv.map(i=>(c.root+i)%12); };
 
-/* ---------- 소리 (Web Audio, Karplus-Strong 현 모델) ---------- */
+/* ================= 소리 (Web Audio, Karplus-Strong 현 모델) ================= */
 let ctx=null, master=null;
 const bufCache = {};
 function audio(){
@@ -352,35 +548,71 @@ function click(when, accent){
   o.connect(g); g.connect(master); o.start(when); o.stop(when+0.06);
 }
 
-/* ---------- 코드 도표 SVG ---------- */
+/* ================= 마스코트 & 음표 ================= */
+const MASCOT = `<svg class="mascot" viewBox="0 0 120 170" aria-hidden="true">
+  <rect x="49" y="3" width="22" height="32" rx="9" fill="#e0ac70" stroke="#7a4e2b" stroke-width="3.5"/>
+  <circle cx="45" cy="12" r="4.2" fill="#fff4dc" stroke="#7a4e2b" stroke-width="2.4"/><circle cx="45" cy="26" r="4.2" fill="#fff4dc" stroke="#7a4e2b" stroke-width="2.4"/>
+  <circle cx="75" cy="12" r="4.2" fill="#fff4dc" stroke="#7a4e2b" stroke-width="2.4"/><circle cx="75" cy="26" r="4.2" fill="#fff4dc" stroke="#7a4e2b" stroke-width="2.4"/>
+  <rect x="54" y="32" width="12" height="46" fill="#a06b46" stroke="#7a4e2b" stroke-width="3"/>
+  <g stroke="#7a4e2b" stroke-width="3.8" fill="#f6cf92"><circle cx="60" cy="88" r="27"/><circle cx="60" cy="124" r="35"/></g>
+  <g fill="#f6cf92"><circle cx="60" cy="88" r="24"/><circle cx="60" cy="124" r="32"/></g>
+  <g class="eyes"><ellipse cx="50" cy="86" rx="4.4" ry="6" fill="#4a3426"/><ellipse cx="70" cy="86" rx="4.4" ry="6" fill="#4a3426"/>
+  <circle cx="51.6" cy="83.4" r="1.8" fill="#fff"/><circle cx="71.6" cy="83.4" r="1.8" fill="#fff"/></g>
+  <ellipse cx="40" cy="100" rx="6.5" ry="4" fill="#ffb0b8" opacity=".85"/><ellipse cx="80" cy="100" rx="6.5" ry="4" fill="#ffb0b8" opacity=".85"/>
+  <g class="mouth"><path d="M46 112Q60 138 74 112Z" fill="#5a3420"/><ellipse cx="60" cy="124" rx="7.5" ry="4.2" fill="#ff9aa8"/></g>
+  <rect x="44" y="150" width="32" height="6" rx="3" fill="#8a5a35"/>
+</svg>`;
+function floatNotes(host,n=3,cls=''){
+  const g=['♪','♫','♩'], cols=['#f2a58e','#7fbfe0','#e8b24a','#9ea9ee','#82cba4'];
+  for(let i=0;i<n;i++){
+    const s=el('span','fn '+cls,g[rand(3)]);
+    s.style.setProperty('--dx',(rand(140)-70)+'px'); s.style.left=(cls==='m'?(78+rand(18)):(30+rand(40)))+'%';
+    s.style.color=cols[rand(5)]; s.style.animationDelay=(i*90)+'ms';
+    host.appendChild(s); setTimeout(()=>s.remove(),1800);
+  }
+}
+function sing(m){ if(!m) return; m.classList.remove('sing'); void m.getBoundingClientRect(); m.classList.add('sing'); }
+$('#hdrMascot').innerHTML=MASCOT; $('#stageMascot').innerHTML=MASCOT;
+const mHdr=$('#hdrMascot .mascot'), mStage=$('#stageMascot .mascot');
+
+/* ================= 손가락 번호 ================= */
+const FC=['','#ffb3a3','#ffe08a','#a9e3c0','#a9d4f5'];
+function fingersFor(fr){
+  const idx=fr.map((f,s)=>({f,s})).filter(o=>o.f>0).sort((a,b)=>a.f-b.f||a.s-b.s), out=[0,0,0,0];
+  if(idx.length===1) out[idx[0].s]=idx[0].f<=4?idx[0].f:1;
+  else idx.forEach((o,i)=>{ out[o.s]=i+1; });
+  return out;
+}
+const baseOf = fr => Math.max(...fr)<=5 ? 1 : Math.min(...fr.filter(x=>x>0));
+
+/* ================= 코드 도표 (작은 세로 도표) ================= */
 function chordSVG(name, w=100){
-  const fr = CHORDS[name].f;
+  const fr = CHORDS[name].f, fg = fingersFor(fr), base = baseOf(fr);
   const X0=32, DX=19, Y0=30, DY=18, ROWS=5;
-  const nzf = fr.filter(x=>x>0);
-  const base = Math.max(...fr)<=5 ? 1 : Math.min(...nzf);   // 높은 자리 코드는 시작 프렛 표시
   let s = `<svg class="chord" viewBox="0 0 120 140" width="${w}" height="${w*1.17}">`;
-  if(base>1) s += `<text x="${X0-9}" y="${Y0+DY/2+4}" font-size="11" text-anchor="end" style="fill:#8a7358">${base}fr</text>`;
-  // 프렛(가로)
+  if(base>1) s += `<text x="${X0-9}" y="${Y0+DY/2+4}" font-size="11" text-anchor="end" fill="#8c7560">${base}</text>`;
   for(let r=0;r<=ROWS;r++){
     const y=Y0+r*DY;
-    s += `<line x1="${X0}" x2="${X0+3*DX}" y1="${y}" y2="${y}" stroke="#a88f6c" stroke-width="${r===0&&base===1?4:1.2}"/>`;
+    s += `<line x1="${X0}" x2="${X0+3*DX}" y1="${y}" y2="${y}" stroke="#bfa27a" stroke-width="${r===0&&base===1?4.5:1.4}" stroke-linecap="round"/>`;
   }
-  // 줄(세로)
   for(let i=0;i<4;i++){
     const x=X0+i*DX;
-    s += `<line x1="${x}" x2="${x}" y1="${Y0}" y2="${Y0+ROWS*DY}" stroke="#7a6850" stroke-width="1.6"/>`;
-    s += `<text x="${x}" y="${Y0+ROWS*DY+16}" font-size="11" text-anchor="middle" style="fill:#8a7358">${STR_NAMES[i]}</text>`;
+    s += `<line x1="${x}" x2="${x}" y1="${Y0}" y2="${Y0+ROWS*DY}" stroke="#8c7560" stroke-width="1.8" stroke-linecap="round"/>`;
+    s += `<text x="${x}" y="${Y0+ROWS*DY+16}" font-size="11" text-anchor="middle" fill="#8c7560">${STR_NAMES[i]}</text>`;
   }
-  // 점 / 개방현
   fr.forEach((f,i)=>{
     const x=X0+i*DX;
-    if(f===0) s += `<circle cx="${x}" cy="${Y0-11}" r="5" fill="none" stroke="#3b2a1a" stroke-width="1.6"/>`;
-    else s += `<circle cx="${x}" cy="${Y0+(f-base+0.5)*DY}" r="7.2" fill="#f0a64a"/>`;
+    if(f===0) s += `<circle cx="${x}" cy="${Y0-11}" r="5" fill="#fff" stroke="#5a4636" stroke-width="1.8"/>`;
+    else {
+      const cy=Y0+(f-base+0.5)*DY;
+      s += `<circle cx="${x}" cy="${cy}" r="7.6" fill="${FC[fg[i]]}" stroke="#5a4636" stroke-width="1.8"/>`;
+      if(w>=64) s += `<text x="${x}" y="${cy+3.8}" font-size="10.5" text-anchor="middle" fill="#5a4636">${fg[i]}</text>`;
+    }
   });
   return s+'</svg>';
 }
 
-/* ---------- 탭 ---------- */
+/* ================= 탭 ================= */
 $('#tabs').addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
   document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
@@ -390,37 +622,155 @@ $('#tabs').addEventListener('click', e=>{
   if(b.dataset.tab!=='songs') stopSong();
   if(b.dataset.tab!=='tuner') stopTone();
 });
+function gotoTab(id){ document.querySelector(`#tabs [data-tab=${id}]`).click(); }
 
-/* ---------- 코드 사전 ---------- */
+/* ================= 놀이터: 큰 우쿨렐레 ================= */
+const SX0=150, SW=96, SYS=s=>210-(s-1.5)*32;     // 지판 시작 x, 한 칸 폭, 줄 y (A가 위, G가 아래)
+function buildStage(){
+  let h=`<svg class="uke" viewBox="0 72 1000 272" role="img" aria-label="우쿨렐레 지판 그림">`;
+  // 몸통
+  h+=`<g stroke="#8a5a35" stroke-width="6" fill="#f2c98d"><circle cx="690" cy="205" r="100"/><circle cx="850" cy="205" r="125"/></g>`;
+  h+=`<g fill="#f2c98d"><circle cx="690" cy="205" r="97"/><circle cx="850" cy="205" r="122"/></g>`;
+  h+=`<ellipse cx="860" cy="115" rx="70" ry="12" fill="#fff6e0" opacity=".55" transform="rotate(-6 860 115)"/>`;
+  h+=`<circle cx="775" cy="205" r="44" fill="#fff6e4" stroke="#8a5a35" stroke-width="4"/><circle cx="775" cy="205" r="35" fill="#6b4128"/>`;
+  h+=`<g fill="#f2a58e"><circle cx="775" cy="154" r="4"/><circle cx="775" cy="256" r="4"/><circle cx="724" cy="205" r="4"/><circle cx="826" cy="205" r="4"/></g>`;
+  h+=`<rect x="905" y="160" width="26" height="90" rx="11" fill="#8a5a35"/><rect x="900" y="168" width="7" height="74" rx="3" fill="#fff4dc"/>`;
+  h+=`<g fill="#ffd1c4" stroke="#8a5a35" stroke-width="3"><path d="M868 292c-10-8-18-16-8-24 6-5 12 0 12 0s6-5 12 0c10 8 2 16-8 24z" transform="translate(-6 8) scale(.9)"/></g>`;
+  // 넥 + 지판 + 헤드스톡
+  h+=`<rect x="120" y="128" width="545" height="154" rx="14" fill="#e0ac70" stroke="#8a5a35" stroke-width="5"/>`;
+  h+=`<rect x="150" y="138" width="500" height="134" rx="6" fill="#a06b46"/>`;
+  h+=`<path d="M126 136L96 134Q40 124 28 158L28 252Q40 286 96 276L126 274Z" fill="#d9a066" stroke="#8a5a35" stroke-width="5" stroke-linejoin="round"/>`;
+  h+=`<g fill="#fff4dc" stroke="#8a5a35" stroke-width="3.5"><circle cx="58" cy="114" r="13"/><circle cx="98" cy="118" r="13"/><circle cx="58" cy="296" r="13"/><circle cx="98" cy="292" r="13"/></g>`;
+  h+=`<rect x="146" y="136" width="10" height="138" rx="4" fill="#fff4dc" stroke="#8a5a35" stroke-width="2.5"/>`;
+  for(let i=1;i<=5;i++) h+=`<rect x="${SX0+SW*i-2.5}" y="138" width="5" height="134" rx="2.5" fill="#f0e2c8"/>`;
+  h+=`<g id="inl"></g><g id="slotn"></g><g id="baseTag"></g>`;
+  // 줄
+  const sw=[4,4.6,3.4,3];
+  for(let s=0;s<4;s++){
+    const y=SYS(s);
+    h+=`<g class="strg" id="st${s}"><line x1="118" x2="905" y1="${y+3}" y2="${y+3}" stroke="#00000030" stroke-width="${sw[s]}"/><line x1="118" x2="905" y1="${y}" y2="${y}" stroke="#fffaf0" stroke-width="${sw[s]}" stroke-linecap="round"/></g>`;
+  }
+  // 줄 이름 배지
+  for(let s=0;s<4;s++) h+=`<g class="badge" id="bd${s}"><circle cx="96" cy="${SYS(s)}" r="14.5" fill="#fff9ea" stroke="#8a5a35" stroke-width="3"/><text x="96" y="${SYS(s)+6}" font-size="17" text-anchor="middle" fill="#5a4636">${STR_NAMES[s]}</text></g>`;
+  // 손가락 점
+  for(let s=0;s<4;s++) h+=`<g class="fg hide" id="fg${s}" style="transform:translate(${SX0+SW/2}px,${SYS(s)}px)"><circle class="fdot" r="23" fill="#ffb3a3" stroke="#5a4636" stroke-width="4"/><text class="ftxt" y="9" font-size="26" text-anchor="middle" fill="#5a4636">1</text></g>`;
+  return h+'</svg>';
+}
+$('#ukeStage').innerHTML=buildStage();
+const U={chord:'C'};
+function buzz(s,delay=0){
+  const g=$('#st'+s); g.classList.remove('buzz'); void g.getBoundingClientRect();
+  g.style.animationDelay=delay+'s'; g.classList.add('buzz');
+}
+function updateStage(name){
+  const c=CHORDS[name], fr=c.f, base=baseOf(fr), fg=fingersFor(fr), ti=typeIdx(name);
+  // 프렛 번호 · 포지션 마크 · 시작 프렛
+  let inl='', num='';
+  for(let k=0;k<5;k++){
+    const fret=base+k, cx=SX0+(k+.5)*SW;
+    if([3,5,7,10,12,15].includes(fret)){
+      if(fret===12) inl+=`<circle cx="${cx}" cy="190" r="8" fill="#f6e6c8" opacity=".8"/><circle cx="${cx}" cy="230" r="8" fill="#f6e6c8" opacity=".8"/>`;
+      else inl+=`<circle cx="${cx}" cy="210" r="9" fill="#f6e6c8" opacity=".8"/>`;
+    }
+    num+=`<circle cx="${cx}" cy="316" r="15" fill="#fff9ea" stroke="#e6cc98" stroke-width="3"/><text x="${cx}" y="322" font-size="17" text-anchor="middle" fill="#8c7560">${fret}</text>`;
+  }
+  $('#inl').innerHTML=inl; $('#slotn').innerHTML=num;
+  $('#baseTag').innerHTML = base>1 ? `<g><rect x="156" y="86" width="150" height="34" rx="17" fill="#ffe3a8" stroke="#5a4636" stroke-width="3"/><text x="231" y="110" font-size="18" text-anchor="middle" fill="#5a4636">${base}프렛부터</text></g>` : '';
+  // 점 이동
+  for(let s=0;s<4;s++){
+    const g=$('#fg'+s), was=g.classList.contains('hide'), f=fr[s];
+    $('#bd'+s).classList.toggle('open',f===0);
+    if(f>0){
+      const x=SX0+(f-base+.5)*SW, y=SYS(s);
+      g.querySelector('.fdot').setAttribute('fill',FC[fg[s]]); g.querySelector('.ftxt').textContent=fg[s];
+      if(was){ g.style.transition='none'; g.style.transform=`translate(${x}px,${y}px)`; void g.getBoundingClientRect(); g.style.transition=''; g.classList.remove('hide'); }
+      else g.style.transform=`translate(${x}px,${y}px)`;
+      g.classList.remove('pop'); void g.getBoundingClientRect(); g.classList.add('pop');
+    } else g.classList.add('hide');
+  }
+  // 이름 · 구성음 · 운지
+  const cn=$('#cInfo'); cn.className='ty'+ti;
+  $('#cName').textContent=name; $('#cKind').textContent=kindLabel(name)+' 코드';
+  $('#cTones').innerHTML=chordTones(name).map(p=>`<div class="tone"><b>${PN[p]}</b><small>${KO[p]}</small></div>`).join('');
+  let chips='';
+  [3,2,1,0].forEach(s=>{
+    if(fr[s]>0) chips+=`<span class="fchip"><i style="background:${FC[fg[s]]}">${fg[s]}</i>${STR_NAMES[s]}줄 ${fr[s]}프렛</span>`;
+  });
+  const opens=[0,1,2,3].filter(s=>fr[s]===0).map(s=>STR_NAMES[s]);
+  if(opens.length) chips+=`<span class="fchip open"><i>○</i>열린 줄 ${opens.join(' · ')}</span>`;
+  $('#cFing').innerHTML=chips;
+  document.querySelectorAll('#pkRoots .sticker').forEach((b,i)=>b.classList.toggle('on',i===c.root));
+  document.querySelectorAll('#pkTypes .sticker').forEach((b,i)=>b.classList.toggle('on',i===ti));
+  document.querySelectorAll('#pkQuick .sticker').forEach(b=>b.classList.toggle('on',b.dataset.n===name));
+}
+function setChord(name, play=false, dir='D'){
+  if(!CHORDS[name]) return; U.chord=name; updateStage(name);
+  if(play) strumUI(dir);
+}
+function strumUI(dir='D'){
+  audio(); const c=CHORDS[U.chord];
+  strum(U.chord, ctx.currentTime+0.02, dir, 0.55);
+  (dir==='D'?[0,1,2,3]:[3,2,1,0]).forEach((s,k)=>buzz(s,k*0.014));
+  sing(mStage); floatNotes($('#stageNotes'),dir==='D'?3:2,'m');
+}
+function arpeggio(){
+  audio(); const c=CHORDS[U.chord];
+  [0,1,2,3].forEach((s,k)=>{
+    pluck(OPEN[s]+c.f[s], ctx.currentTime+0.02+k*0.26, 0.6); buzz(s,k*0.26);
+    setTimeout(()=>{ sing(mStage); floatNotes($('#stageNotes'),1,'m'); },20+k*260);
+  });
+}
+(function buildPickers(){
+  const R=$('#pkRoots'), T=$('#pkTypes'), Q=$('#pkQuick');
+  const cur=()=>CHORDS[U.chord];
+  ROOTS.forEach((rn,r)=>{ const b=el('button','sticker round',rn.length>1?`<span style="font-size:.78rem;line-height:1.05">${rn[0]}<br>${rn[1]}</span>`:rn[0]); b.style.width='62px';
+    b.onclick=()=>{ const n=rn[0]+cur().type; if(CHORDS[n]) setChord(n,true); }; R.appendChild(b); });
+  TYPES.forEach((t,i)=>{ const b=el('button','sticker ty'+i,`<span>${t.label}</span>`);
+    b.onclick=()=>{ const n=ROOTS[cur().root][0]+t.k; if(CHORDS[n]) setChord(n,true); }; T.appendChild(b); });
+  ['C','Am','F','G','G7','Dm','Em','A','D','E7'].forEach(n=>{ const b=el('button','sticker ty'+typeIdx(n),n); b.dataset.n=n; b.style.minWidth='62px'; b.onclick=()=>setChord(n,true); Q.appendChild(b); });
+})();
+$('#uDown').onclick=()=>strumUI('D'); $('#uUp').onclick=()=>strumUI('U'); $('#uArp').onclick=arpeggio;
+$('#uReset').onclick=()=>setChord('C');
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space' && $('#play').classList.contains('active') && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){
+    e.preventDefault(); strumUI(e.shiftKey?'U':'D');
+  }
+});
+setChord('C');
+
+/* ================= 코드 사전 ================= */
 const CL = {root:-1, type:null};   // root: -1 전체, -2 자주 쓰는 코드
-function chordCard(n, sub){
-  const c = el('div','card', `<div class="name">${n}</div><div class="frets" style="letter-spacing:0">${sub}</div>${chordSVG(n,92)}<div class="frets">${CHORDS[n].f.join(' ')}</div>`);
+function chordCard(n){
+  const c = el('div','card ty'+typeIdx(n), `<div class="name">${n}</div><div class="kind">${kindLabel(n)}</div>${chordSVG(n,92)}<div class="frets">${CHORDS[n].f.join(' ')}</div>`);
+  const go = el('button','go',ico('big')); go.setAttribute('aria-label','놀이터에서 크게 보기');
+  go.onclick=e=>{ e.stopPropagation(); gotoTab('play'); setChord(n,true); window.scrollTo({top:0,behavior:'smooth'}); };
+  c.appendChild(go);
   c.onclick = ()=>{ audio(); strum(n, ctx.currentTime+0.02,'D',0.55); };
   return c;
 }
 function renderChords(){
   const rc=$('#cRoots'), tc=$('#cTypes'); rc.innerHTML=''; tc.innerHTML='';
-  const chip=(box,txt,on,fn)=>{ const b=el('button',on?'active':'',txt); b.onclick=fn; box.appendChild(b); };
+  const chip=(box,txt,on,fn,cls='')=>{ const b=el('button','sticker sm '+cls+(on?' on':''),txt); b.onclick=fn; box.appendChild(b); };
   chip(rc,'전체',CL.root===-1,()=>{CL.root=-1;renderChords();});
-  chip(rc,'⭐ 자주 쓰는 코드',CL.root===-2,()=>{CL.root=-2;CL.type=null;renderChords();});
+  chip(rc,'자주 쓰는 코드',CL.root===-2,()=>{CL.root=-2;CL.type=null;renderChords();});
   ROOTS.forEach((rn,r)=>chip(rc,rn.join('/'),CL.root===r,()=>{CL.root=r;renderChords();}));
   if(CL.root!==-2){
     chip(tc,'모든 종류',CL.type===null,()=>{CL.type=null;renderChords();});
-    TYPES.forEach(t=>chip(tc,t.label,CL.type===t.k,()=>{CL.type=t.k;renderChords();}));
+    TYPES.forEach((t,i)=>chip(tc,t.label,CL.type===t.k,()=>{CL.type=t.k;renderChords();},'ty'+i));
   }
   const box=$('#chordGrid'); box.innerHTML=''; let count=0;
   if(CL.root===-2){
     const g=el('div','grid');
-    Object.keys(CHORDS).filter(n=>CHORDS[n].common).forEach(n=>{ g.appendChild(chordCard(n, TYPES.find(t=>t.k===CHORDS[n].type).label)); count++; });
+    Object.keys(CHORDS).filter(n=>CHORDS[n].common).forEach(n=>{ g.appendChild(chordCard(n)); count++; });
     box.appendChild(g);
   }else{
     ROOTS.forEach((rn,r)=>{
       if(CL.root>=0 && CL.root!==r) return;
       const list=TYPES.filter(t=>(CL.type===null||t.k===CL.type) && CHORDS[rn[0]+t.k]);
       if(!list.length) return;
-      box.appendChild(el('h3','',`${rn.join(' / ')} 코드`));
+      box.appendChild(el('h3','rt',`${rn.join(' / ')} 코드`));
       const g=el('div','grid');
-      list.forEach(t=>{ g.appendChild(chordCard(rn[0]+t.k, t.label)); count++; });
+      list.forEach(t=>{ g.appendChild(chordCard(rn[0]+t.k)); count++; });
       box.appendChild(g);
     });
   }
@@ -428,7 +778,7 @@ function renderChords(){
 }
 renderChords();
 
-/* ---------- 퀴즈 ---------- */
+/* ================= 퀴즈 ================= */
 const Q = {answer:null, locked:false, streak:0};
 function stats(){ return JSON.parse(localStorage.getItem('uke-quiz')||'{}'); }
 function bumpQuiz(ok){
@@ -442,8 +792,7 @@ function renderQuizStats(){
   $('#qRight').textContent = s.r; $('#qTotal').textContent = s.t; $('#qStreak').textContent = Q.streak;
 }
 function pool(){
-  const names = Object.keys(CHORDS);
-  const lv=$('#qLevel').value;
+  const names = Object.keys(CHORDS), lv=$('#qLevel').value;
   return lv==='basic' ? names.filter(n=>CHORDS[n].basic) : lv==='common' ? names.filter(n=>CHORDS[n].common) : names;
 }
 function newQuestion(){
@@ -452,15 +801,14 @@ function newQuestion(){
   const wrong = shuffle(p.filter(n=>n!==ans)).slice(0,3);
   const opts = shuffle([ans,...wrong]);
   Q.answer = ans;
-  const mode = $('#qMode').value;
-  const prompt = $('#qPrompt'), box = $('#qOpts');
+  const mode = $('#qMode').value, prompt = $('#qPrompt'), box = $('#qOpts');
   box.innerHTML='';
   if(mode==='name'){
-    prompt.innerHTML = chordSVG(ans,150);
+    prompt.innerHTML = chordSVG(ans,170);
     opts.forEach(n=>{ const b=el('button','',n); b.dataset.n=n; box.appendChild(b); });
   }else{
     prompt.innerHTML = `<div class="q-big">${ans}</div>`;
-    opts.forEach(n=>{ const b=el('button','',chordSVG(n,78)); b.dataset.n=n; box.appendChild(b); });
+    opts.forEach(n=>{ const b=el('button','',chordSVG(n,84)); b.dataset.n=n; box.appendChild(b); });
   }
 }
 $('#qOpts').addEventListener('click', e=>{
@@ -470,16 +818,40 @@ $('#qOpts').addEventListener('click', e=>{
   b.classList.add(ok?'right':'wrong');
   if(!ok) [...$('#qOpts').children].find(x=>x.dataset.n===Q.answer).classList.add('right');
   Q.streak = ok ? Q.streak+1 : 0;
-  $('#qFb').textContent = ok ? '정답! 👏' : `아쉬워요 — 정답은 ${Q.answer}`;
+  $('#qFb').textContent = ok ? '정답이에요!' : `아쉬워요 — 정답은 ${Q.answer}`;
   $('#qFb').style.color = ok ? 'var(--good)' : 'var(--bad)';
   strum(Q.answer, ctx.currentTime+0.02,'D',0.55);
+  if(ok){ sing(mHdr); }
   bumpQuiz(ok);
   setTimeout(newQuestion, ok?1100:1900);
 });
 $('#qMode').onchange = $('#qLevel').onchange = newQuestion;
 
-/* ---------- 곡 연습 ---------- */
-const PAT_KEYS = Object.keys(PATTERNS);   // 0 다운 · 1 포크 · 2 올8비트 · 3 아일랜드
+/* ================= 리듬 선택 스티커 (곡 · 리듬 연습 공용) ================= */
+function arrowStrip(p){ return [...p].map(c=>c==='D'?'<b>↓</b>':c==='U'?'<b>↑</b>':'<b class="z">·</b>').join(''); }
+function rhythmPicker(box, sel, descEl, onPick){
+  box.innerHTML='';
+  RHYTHMS.forEach((r,i)=>{
+    const b=el('button','sticker rh'+(sel.value===r.name?' on':''),`<span class="rn">${r.name}</span><span class="rs">${arrowStrip(r.pat)}</span>`);
+    b.style.setProperty('--c',['#ffd9cc','#d3f1df','#fff2bd','#dfe3ff','#ffdcec','#d9f5f2'][i%6]);
+    b.style.setProperty('--cb',['#f2a58e','#82cba4','#e5c65c','#9ea9ee','#ec9cc3','#78cfc6'][i%6]);
+    b.style.setProperty('--cs',['#ffb9a1','#a9e4c3','#ffe27d','#bcc6ff','#ffbcdb','#a6e5de'][i%6]);
+    b.onclick=()=>{ sel.value=r.name; sel.dispatchEvent(new Event('change')); rhythmPicker(box,sel,descEl,onPick); if(onPick) onPick(r); };
+    box.appendChild(b);
+  });
+  if(descEl) descEl.textContent = (RH[sel.value]||{}).desc||'';
+}
+function drawPat(box, name){
+  const r=RH[name], p=r.pat; box.innerHTML=''; box.classList.toggle('swing',!!r.swing);
+  [...p].forEach((c,i)=>box.appendChild(el('div','',`<div class="cnt">${COUNTS[i]}</div><div class="arr">${c==='D'?'↓':c==='U'?'↑':'·'}</div>`)));
+}
+document.addEventListener('click',e=>{       // BPM − / + 버튼
+  const b=e.target.closest('[data-bpm]'); if(!b) return;
+  const i=$('#'+b.dataset.bpm); i.value=Math.min(200,Math.max(40,(+i.value||70)+(+b.dataset.d)));
+});
+
+/* ================= 곡 연습 ================= */
+const PAT_KEYS = RHYTHMS.map(r=>r.name);   // 곡의 pat 번호 → 리듬 (0 다운 · 1 칼립소 · 2 8비트 · 3 슬로우 고고)
 const LV_NAME = {1:'입문',2:'초급',3:'중급',4:'고급'};
 const SONGS = [
   {id:'twinkle', lv:1, title:'반짝반짝 작은 별', bpm:80, pat:0,
@@ -494,7 +866,7 @@ const SONGS = [
    bars:[['Am','아리랑 아리랑'],['Am','아라리요'],['Dm','아리랑 고개로'],['E7','나를 넘겨 주오'],
          ['Am','나를 버리고'],['Dm','가시는 님은'],['E7','십리도 못가서'],['Am','발병 난다']]},
   {id:'susanna', lv:2, title:'Oh! Susanna (쉬운 편곡)', bpm:90, pat:1,
-   tip:'포크 스트럼(↓ ↓↑ ↑↓↑)으로 연주하면 신나는 느낌이 납니다.',
+   tip:'칼립소 스트럼(↓ ↓↑ ↑↓↑)으로 연주하면 신나는 느낌이 납니다.',
    bars:[['C',''],['C',''],['F',''],['C',''],['C',''],['G7',''],['G7',''],['C','']]},
   {id:'canon', lv:3, title:'캐논 진행 (파헬벨 · C키)', bpm:80, pat:2,
    tip:'C–G–Am–Em–F–C–F–G7. 수많은 노래에 쓰이는 황금 진행입니다. Em 전환이 포인트!',
@@ -503,7 +875,7 @@ const SONGS = [
    tip:'Am–C–D–F로 이어지는 분위기 있는 곡입니다. D와 F 사이 전환을 천천히 연습하세요.',
    bars:[['Am',''],['C',''],['D',''],['F',''],['Am',''],['C',''],['E7',''],['E7','']]},
   {id:'blues', lv:4, title:'12마디 블루스 (C)', bpm:100, pat:3,
-   tip:'12마디 한 바퀴. 블루스는 7th 코드가 핵심입니다. C7 → F → G7 흐름을 외워 보세요.',
+   tip:'12마디 한 바퀴. 블루스는 7th 코드가 핵심입니다. C7 → F → G7 흐름을 외워 보세요. 리듬을 "셔플"로 바꿔 보면 진짜 블루스 느낌!',
    bars:[['C7',''],['C7',''],['C7',''],['C7',''],['F',''],['F',''],['C7',''],['C7',''],['G7',''],['F',''],['C7',''],['G7','']]},
   {id:'jazz', lv:4, title:'재즈 ii–V–I 턴어라운드', bpm:90, pat:2,
    tip:'Dm–G7–Cmaj7 의 정석 진행입니다. A7을 거쳐 Dm으로 돌아가는 부분이 어렵습니다.',
@@ -516,7 +888,7 @@ const uniqChords = s => [...new Set(s.bars.map(b=>b[0]))];
 function renderSongList(){
   const chips=$('#sLevels'); chips.innerHTML='';
   [[0,'전체'],[1,'Lv1 입문'],[2,'Lv2 초급'],[3,'Lv3 중급'],[4,'Lv4 고급']].forEach(([v,t])=>{
-    const b=el('button',SL.level===v?'active':'',t); b.onclick=()=>{SL.level=v;renderSongList();}; chips.appendChild(b);
+    const b=el('button','sticker sm'+(SL.level===v?' on':''),t); b.onclick=()=>{SL.level=v;renderSongList();}; chips.appendChild(b);
   });
   const st=songStats(), grid=$('#sList'); grid.innerHTML='';
   SONGS.filter(s=>!SL.level||s.lv===SL.level).forEach(s=>{
@@ -524,28 +896,25 @@ function renderSongList(){
     const c=el('div','song',
       `<span class="lvl lv${s.lv}">Lv${s.lv} ${LV_NAME[s.lv]}</span><div class="t">${s.title}</div>`+
       `<div class="m">코드: ${uniqChords(s).join(' · ')}</div>`+
-      `<div class="m">${s.bars.length}마디 · 목표 ♩=${s.bpm}</div>`+
-      `<div class="m">${r.loops? `✅ 완주 ${r.loops}회 · 최고 ♩=${r.best}` : '아직 도전 전'}</div>`);
+      `<div class="m">${s.bars.length}마디 · 목표 BPM ${s.bpm}</div>`+
+      `<div class="m">${r.loops? `완주 ${r.loops}회 · 최고 BPM ${r.best}` : '아직 도전 전'}</div>`);
     c.onclick=()=>openSong(s); grid.appendChild(c);
   });
-}
-function drawSongPat(){
-  const p=PATTERNS[$('#sPattern').value], box=$('#sPat'); box.innerHTML='';
-  [...p].forEach((c,i)=>box.appendChild(el('div','',`<div class="cnt">${COUNTS[i]}</div><div class="arr">${c==='D'?'↓':c==='U'?'↑':'·'}</div>`)));
 }
 function openSong(s){
   audio(); stopSong(); S.song=s;
   $('#sListView').style.display='none'; $('#sDetail').style.display='block';
   $('#sTitle').innerHTML=`<span class="lvl lv${s.lv}">Lv${s.lv} ${LV_NAME[s.lv]}</span> ${s.title}`;
-  $('#sMeta').textContent=`${s.bars.length}마디 · 한 마디에 코드 하나 · 목표 ♩=${s.bpm}`;
-  $('#sChords').innerHTML=uniqChords(s).map(n=>`<div>${n}${chordSVG(n,84)}</div>`).join('');
+  $('#sMeta').textContent=`${s.bars.length}마디 · 한 마디에 코드 하나 · 목표 BPM ${s.bpm}`;
+  $('#sChords').innerHTML=uniqChords(s).map(n=>`<div class="ty${typeIdx(n)}" style="padding:6px 8px;border-radius:20px;background:var(--c);border:3px solid var(--cb)">${n}${chordSVG(n,84)}</div>`).join('');
   $('#sBars').innerHTML=s.bars.map(b=>`<div class="bar"><b>${b[0]}</b><small>${b[1]||'&nbsp;'}</small></div>`).join('');
   const sel=$('#sPattern'); sel.innerHTML=''; PAT_KEYS.forEach(k=>sel.appendChild(new Option(k,k)));
-  sel.value=PAT_KEYS[s.pat]; drawSongPat();
+  sel.value=PAT_KEYS[s.pat]; drawSongPat(); rhythmPicker($('#sRhythm'),sel,null);
   $('#sBpm').value=Math.round(s.bpm*0.7/5)*5;
-  $('#sTip').textContent=`${s.tip} (처음엔 ♩=${$('#sBpm').value}로 시작해서 목표 ♩=${s.bpm}까지 5씩 올려 보세요.)`;
-  $('#sStatus').textContent='준비되면 시작을 누르세요.';
+  $('#sTip').textContent=`${s.tip} (처음엔 BPM ${$('#sBpm').value}로 시작해서 목표 BPM ${s.bpm}까지 5씩 올려 보세요.)`;
+  $('#sStatus').textContent='준비되면 시작을 눌러요.';
 }
+function drawSongPat(){ drawPat($('#sPat'),$('#sPattern').value); }
 $('#sPattern').onchange=drawSongPat;
 $('#sBack').onclick=()=>{ stopSong(); $('#sDetail').style.display='none'; $('#sListView').style.display='block'; renderSongList(); };
 function sSched(step,t){
@@ -557,8 +926,11 @@ function sSched(step,t){
   if($('#sStrum').checked && p!=='-') strum(S.song.bars[bar][0],t,p,0.45);
 }
 function sPump(){
-  const bpm=Math.min(200,Math.max(40,+$('#sBpm').value||70)), dur=30/bpm;
-  while(S.next<ctx.currentTime+0.15){ sSched(S.step,S.next); S.queue.push({t:S.next,step:S.step}); S.next+=dur; S.step++; }
+  const bpm=Math.min(200,Math.max(40,+$('#sBpm').value||70));
+  while(S.next<ctx.currentTime+0.15){
+    sSched(S.step,S.next); S.queue.push({t:S.next,step:S.step});
+    S.next+=stepDur(bpm,S.step,$('#sPattern').value); S.step++;
+  }
 }
 function sUi(){
   if(!S.playing) return;
@@ -572,68 +944,70 @@ function sShow(step){
   const s=step-8, inBar=s%8, bar=Math.floor(s/8)%n;
   bars[bar].classList.add('cur'); cells[inBar].classList.add('on');
   $('#sStatus').textContent=`${S.song.bars[bar][0]}  ·  ${Math.floor(s/(8*n))+1}바퀴째`;
+  if(inBar===0) sing(mHdr);
   if(s>0 && s%(8*n)===0) recordLoop();
 }
 function recordLoop(){
   const st=songStats(), id=S.song.id, bpm=+$('#sBpm').value||0;
   const r=st[id]||{loops:0,best:0}; r.loops++; r.best=Math.max(r.best,bpm); st[id]=r;
   localStorage.setItem('uke-songs',JSON.stringify(st));
-  $('#sTip').textContent=`🎉 한 바퀴 완주! (누적 ${r.loops}회 · 최고 ♩=${r.best})`;
+  $('#sTip').textContent=`한 바퀴 완주! (누적 ${r.loops}회 · 최고 BPM ${r.best})`;
 }
 function startSong(){
   audio(); S.playing=true; S.step=0; S.next=ctx.currentTime+0.1; S.queue=[];
   S.timer=setInterval(sPump,25); S.raf=requestAnimationFrame(sUi);
   S.secTimer=setInterval(()=>{ if(S.step>8) addSeconds(1); },1000);
-  $('#sBtn').textContent='■ 정지'; $('#sBtn').classList.add('stop');
+  $('#sBtn').innerHTML=ico('stop')+'정지'; $('#sBtn').classList.add('stopb');
 }
 function stopSong(){
   if(!S.playing && !S.timer) return;
   S.playing=false; clearInterval(S.timer); clearInterval(S.secTimer); cancelAnimationFrame(S.raf); S.timer=null;
   document.querySelectorAll('#sBars .bar').forEach(b=>b.classList.remove('cur'));
   document.querySelectorAll('#sPat div').forEach(c=>c.classList.remove('on'));
-  $('#sBtn').textContent='▶ 시작'; $('#sBtn').classList.remove('stop');
+  $('#sBtn').innerHTML=ico('play')+'시작'; $('#sBtn').classList.remove('stopb');
 }
 $('#sBtn').onclick=()=> S.playing ? stopSong() : startSong();
 renderSongList();
 
-/* ---------- 전환 연습 ---------- */
-const P ={playing:false, step:0, next:0, timer:null, queue:[], raf:0, secTimer:null, seq:['C','Am','F','G']};
+/* ================= 리듬 · 전환 연습 ================= */
+const P = {playing:false, step:0, next:0, timer:null, queue:[], raf:0, secTimer:null, seq:['C','Am','F','G']};
 (function initPractice(){
   const pre=$('#pPreset'), pat=$('#pPattern');
   Object.keys(PRESETS).forEach(k=>pre.appendChild(new Option(k,k)));
   pre.appendChild(new Option('직접 고르기','custom'));
-  Object.keys(PATTERNS).forEach(k=>pat.appendChild(new Option(k,k)));
+  RHYTHMS.forEach(r=>pat.appendChild(new Option(r.name,r.name)));
+  pat.value='칼립소';
   const slots=$('#pSlots');
   for(let i=0;i<4;i++){
     const d=el('div','slot');
     const sel=el('select'); Object.keys(CHORDS).forEach(n=>sel.appendChild(new Option(n,n)));
-    sel.onchange=()=>{ P.seq[i]=sel.value; pre.value='custom'; d.querySelector('.dia').innerHTML=chordSVG(sel.value,70); };
+    sel.onchange=()=>{ P.seq[i]=sel.value; pre.value='custom'; d.querySelector('.dia').innerHTML=chordSVG(sel.value,70); presetChips(); };
     d.appendChild(sel); d.appendChild(el('div','dia'));
     slots.appendChild(d);
+  }
+  function presetChips(){
+    const box=$('#pPresets'); box.innerHTML='';
+    [...Object.keys(PRESETS),'custom'].forEach(k=>{
+      const b=el('button','sticker sm'+(pre.value===k?' on':''),k==='custom'?'직접 고르기':k);
+      b.onclick=()=>{ pre.value=k; applyPreset(); }; box.appendChild(b);
+    });
   }
   function applyPreset(){
     if(pre.value!=='custom') P.seq=[...PRESETS[pre.value]];
     [...slots.children].forEach((d,i)=>{ d.querySelector('select').value=P.seq[i]; d.querySelector('.dia').innerHTML=chordSVG(P.seq[i],70); });
+    presetChips();
   }
   pre.onchange=applyPreset; applyPreset();
-  pat.onchange=drawPattern; drawPattern();
+  const pick=r=>{ $('#pBpm').value=r.bpm; };
+  pat.onchange=()=>drawPat($('#pPat'),pat.value);
+  drawPat($('#pPat'),pat.value);
+  rhythmPicker($('#pRhythm'),pat,$('#pRhDesc'),pick);
+  $('#pBpm').value=RH['칼립소'].bpm;
 })();
-function drawPattern(){
-  const p = PATTERNS[$('#pPattern').value], box=$('#pPat'); box.innerHTML='';
-  [...p].forEach((c,i)=>{
-    box.appendChild(el('div','', `<div class="cnt">${COUNTS[i]}</div><div class="arr">${c==='D'?'↓':c==='U'?'↑':'·'}</div>`));
-  });
-}
-$('#pPattern').addEventListener('change', ()=>{ drawPattern(); });
-
 function scheduleStep(step, t){
-  const bpm = +$('#pBpm').value||70, bars=+$('#pBars').value;
-  const stepsPerBar=8;
-  if(step<stepsPerBar){ // 준비 박
-    if($('#pClick').checked || true){ if(step%2===0) click(t, step===0); }
-    return;
-  }
-  const s = step-stepsPerBar, inBar = s%stepsPerBar, bar = Math.floor(s/stepsPerBar);
+  const bars=+$('#pBars').value;
+  if(step<8){ if(step%2===0) click(t, step===0); return; }
+  const s = step-8, inBar = s%8, bar = Math.floor(s/8);
   const chordIdx = Math.floor(bar/bars)%P.seq.length;
   if($('#pClick').checked && inBar%2===0) click(t, inBar===0);
   const pat = PATTERNS[$('#pPattern').value][inBar];
@@ -641,28 +1015,22 @@ function scheduleStep(step, t){
 }
 function pump(){
   const bpm = Math.min(200,Math.max(40,+$('#pBpm').value||70));
-  const dur = 30/bpm;
   while(P.next < ctx.currentTime+0.15){
     scheduleStep(P.step, P.next);
     P.queue.push({t:P.next, step:P.step});
-    P.next += dur; P.step++;
+    P.next += stepDur(bpm,P.step,$('#pPattern').value); P.step++;
   }
 }
 function uiLoop(){
   if(!P.playing) return;
-  while(P.queue.length && P.queue[0].t <= ctx.currentTime){
-    const {step}=P.queue.shift(); showStep(step);
-  }
+  while(P.queue.length && P.queue[0].t <= ctx.currentTime){ const {step}=P.queue.shift(); showStep(step); }
   P.raf = requestAnimationFrame(uiLoop);
 }
 function showStep(step){
   const slots=[...$('#pSlots').children], cells=[...$('#pPat').children];
   slots.forEach(s=>s.classList.remove('cur','next'));
   cells.forEach(c=>c.classList.remove('on'));
-  if(step<8){
-    $('#pStatus').textContent = `준비… ${Math.floor(step/2)+1}`;
-    slots[0].classList.add('next'); return;
-  }
+  if(step<8){ $('#pStatus').textContent = `준비… ${Math.floor(step/2)+1}`; slots[0].classList.add('next'); return; }
   const bars=+$('#pBars').value, s=step-8, inBar=s%8, bar=Math.floor(s/8);
   const ci = Math.floor(bar/bars)%P.seq.length;
   const lastBarOfChord = (bar%bars)===bars-1;
@@ -670,6 +1038,7 @@ function showStep(step){
   if(lastBarOfChord) slots[(ci+1)%P.seq.length].classList.add('next');
   cells[inBar].classList.add('on');
   $('#pStatus').textContent = `${P.seq[ci]}  ·  ${Math.floor(s/(8*bars*P.seq.length))+1}바퀴째`;
+  if(inBar===0) sing(mHdr);
 }
 function startPractice(){
   audio();
@@ -677,18 +1046,18 @@ function startPractice(){
   P.timer=setInterval(pump,25);
   P.raf=requestAnimationFrame(uiLoop);
   P.secTimer=setInterval(()=>{ if(P.step>8) addSeconds(1); },1000);
-  $('#pBtn').textContent='■ 정지'; $('#pBtn').classList.add('stop');
+  $('#pBtn').innerHTML=ico('stop')+'정지'; $('#pBtn').classList.add('stopb');
 }
 function stopPractice(){
   P.playing=false; clearInterval(P.timer); clearInterval(P.secTimer); cancelAnimationFrame(P.raf);
   document.querySelectorAll('#pSlots .slot').forEach(s=>s.classList.remove('cur','next'));
   document.querySelectorAll('#pPat div').forEach(c=>c.classList.remove('on'));
-  $('#pStatus').textContent='수고했어요! 다시 하려면 시작을 누르세요.';
-  $('#pBtn').textContent='▶ 시작'; $('#pBtn').classList.remove('stop');
+  $('#pStatus').textContent='수고했어요! 다시 하려면 시작을 눌러요.';
+  $('#pBtn').innerHTML=ico('play')+'시작'; $('#pBtn').classList.remove('stopb');
 }
 $('#pBtn').onclick = ()=> P.playing ? stopPractice() : startPractice();
 
-/* ---------- 조율 ---------- */
+/* ================= 조율 ================= */
 let tone=null;
 function stopTone(){ if(tone){ try{tone.o.stop();}catch(e){} tone=null; } document.querySelectorAll('#tunerBtns button').forEach(b=>b.classList.remove('on')); }
 (function(){
@@ -696,7 +1065,7 @@ function stopTone(){ if(tone){ try{tone.o.stop();}catch(e){} tone=null; } docume
   STR_NAMES.forEach((n,i)=>{
     const b=el('button','',`<span class="n">${n}</span><span class="s">${labels[i]}</span>`);
     b.onclick=()=>{
-      audio(); stopTone();
+      audio(); stopTone(); sing(mHdr);
       if($('#tSustain').checked){
         const o=ctx.createOscillator(), g=ctx.createGain();
         o.type='triangle'; o.frequency.value=440*Math.pow(2,(OPEN[i]-69)/12);
@@ -712,13 +1081,12 @@ function stopTone(){ if(tone){ try{tone.o.stop();}catch(e){} tone=null; } docume
   $('#tStop').onclick=stopTone;
 })();
 
-/* ---------- 기록 ---------- */
+/* ================= 기록 ================= */
 function getLog(){ return JSON.parse(localStorage.getItem('uke-log')||'{}'); }
 function addSeconds(n){ const l=getLog(), k=todayKey(); l[k]=(l[k]||0)+n; localStorage.setItem('uke-log',JSON.stringify(l)); }
 function renderLog(){
   const l=getLog(), q=stats();
   const sec = k => (l[k]||0), active = k => sec(k)>=60 || (q[k]&&q[k].t>0);
-  // 연속일
   let streak=0, d=new Date();
   if(!active(todayKey(d))) d.setDate(d.getDate()-1);
   while(active(todayKey(d))){ streak++; d.setDate(d.getDate()-1); }
@@ -728,17 +1096,18 @@ function renderLog(){
   $('#lToday').textContent=Math.floor(sec(todayKey())/60);
   $('#lTotal').textContent=Math.floor(total/60);
   $('#lAcc').textContent = t? Math.round(r/t*100)+'%' : '-';
-  const bars=$('#lBars'); bars.innerHTML='';
+  const bars=$('#lBars'), stamps=$('#lStamps'); bars.innerHTML=''; stamps.innerHTML='';
   const days=[]; for(let i=6;i>=0;i--){ const x=new Date(); x.setDate(x.getDate()-i); days.push(x); }
   const mins = days.map(x=>sec(todayKey(x))/60), max=Math.max(10,...mins);
   days.forEach((x,i)=>{
     const h = Math.round(mins[i]/max*110);
     bars.appendChild(el('div','b',`${Math.round(mins[i])}<i style="height:${h}px"></i>${x.getMonth()+1}/${x.getDate()}`));
+    stamps.appendChild(el('div','stamp'+(active(todayKey(x))?' on':''),ico('star')));
   });
 }
-$('#lReset').onclick=()=>{ if(confirm('모든 연습 기록을 지울까요?')){ localStorage.removeItem('uke-log'); localStorage.removeItem('uke-quiz'); Q.streak=0; renderLog(); renderQuizStats(); } };
+$('#lReset').onclick=()=>{ if(confirm('모든 연습 기록을 지울까요?')){ ['uke-log','uke-quiz','uke-songs'].forEach(k=>localStorage.removeItem(k)); Q.streak=0; renderLog(); renderQuizStats(); renderSongList(); } };
 
-/* ---------- 시작 ---------- */
+/* ================= 시작 ================= */
 newQuestion(); renderQuizStats();
 </script>
 </body>
